@@ -1,29 +1,29 @@
-# Let's Meet
+# Meet4you
 
-Encuentra una hora que os vaya bien a todos, sin cuentas ni registros.
+Find a time that works for everyone, with no accounts or sign-ups.
 
-**Abrir la app:** https://sneal4you.github.io/letsmeet/
+**Open the app:** https://sneal4you.github.io/Meet4you/
 
-## Cómo se usa
+## How it works
 
-1. Escribe tu nombre, elige un color y crea la quedada.
-2. Pasa el enlace de invitación al grupo.
-3. Cada persona marca sus horas libres en la rejilla y pulsa **Enviar**.
-4. Las franjas en las que coincidís todos brillan.
+1. Type your name, pick a color and create the meetup.
+2. Share the invite link with the group.
+3. Everyone marks their free hours on the grid and taps **Enviar** (Send).
+4. The time slots where you all match light up.
 
-Funciona en iPhone y Android desde el navegador.
+Works on iPhone and Android, right from the browser. The app's interface is in Spanish.
 
-## Privacidad
+## Privacy
 
-- No hay cuentas ni base de datos propia.
-- Los horarios viajan cifrados. La clave solo está en el enlace de la quedada.
-- Cada móvil guarda su propia copia.
-- Quien tenga el enlace de invitación puede ver y marcar horas: compártelo solo con tu grupo.
-- No compartas tu enlace personal: permite escribir en tu nombre.
+- No accounts and no database of its own.
+- Schedules travel encrypted. The key is only in the meetup link.
+- Each phone keeps its own copy.
+- Anyone with the invite link can see and mark hours: share it only with your group.
+- Don't share your personal link: it lets others write in your name.
 
-## Desarrollo
+## Development
 
-Sin dependencias ni compilación. Requiere Node 22 o superior.
+No dependencies and no build step. Requires Node 22 or later.
 
 ```
 npm test
