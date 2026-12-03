@@ -1,4 +1,4 @@
-// app.js - interfaz de Quedamos. Sin frameworks. Nunca innerHTML con datos de usuario.
+// app.js - interfaz de Meet4you. Sin frameworks. Nunca innerHTML con datos de usuario.
 import * as C from './core.js';
 import { newIdentity, identityFromPriv } from './crypto.js';
 import { SyncEngine, forgetSession } from './sync.js';
@@ -235,7 +235,7 @@ function applyAccent(color) {
 
 // ---------- inicio ----------
 async function renderHome() {
-  document.title = "Let's Meet";
+  document.title = "Meet4you";
   window.scrollTo(0, 0);
   const sessions = await listSessions();
   const pending = new Set();
@@ -330,7 +330,7 @@ async function renderHome() {
   sheet.addEventListener('keydown', (e) => { if (e.key === 'Escape') openCreate(false); });
   root.replaceChildren(h('main', { class: 'screen home' },
     h('header', { class: 'brand' }, brandMark(),
-      h('h1', { class: 'large-title', text: "Let's Meet" }),
+      h('h1', { class: 'large-title', text: "Meet4you" }),
       nameBox = h('div', { class: 'home-name glass' }, nc.rows[0].children[0], nc.rows[0].children[1]),
       sessions.length ? h('button', { type: 'button', class: 'icon-btn home-account', 'aria-label': 'Copiar mi enlace personal (todas mis quedadas)', title: 'Mi enlace personal', onclick: copyAccountLink }, icon('clip')) : null),
     openBtn,
@@ -432,7 +432,7 @@ async function openSession(session, me) {
   ctx.unsub = engine.on(onEngine);
   engine.start();
   adoptRemote();
-  document.title = `${session.title} · Let's Meet`;
+  document.title = `${session.title} · Meet4you`;
   if (!ctx.me || !ctx.me.name) renderJoin(); else renderSession();
 }
 
@@ -603,7 +603,7 @@ function renderJoin() {
   // Avisos para no confundir "he perdido mis datos": app de inicio en iPhone y navegadores dentro de otras apps.
   let note = null;
   // En iPhone, WhatsApp abre los enlaces en SFSafariViewController (datos aparte de Safari) sin rastro en el UA: aviso siempre.
-  if (isIOS) note = "Guarda tu enlace personal (el clip, arriba a la derecha del inicio) por si abres Let's Meet en otro navegador o app.";
+  if (isIOS) note = "Guarda tu enlace personal (el clip, arriba a la derecha del inicio) por si abres Meet4you en otro navegador o app.";
   else if (inAppBrowser) note = 'Lo que marques se guarda en este navegador. Si luego lo abres en otro, copia antes tu enlace personal (el clip del inicio) para seguir siendo tú.';
 
   root.replaceChildren(h('main', { class: 'screen join' },
@@ -1006,7 +1006,7 @@ function fillBest() {
 async function invite(session = ctx.session) {
   const url = inviteUrl(session);
   if (navigator.share) {
-    try { await navigator.share({ title: `Let's Meet: ${session.title}`, text: `Marca cuándo puedes para «${session.title}»:`, url }); return; } catch (e) { if (e?.name === 'AbortError') return; }
+    try { await navigator.share({ title: `Meet4you: ${session.title}`, text: `Marca cuándo puedes para «${session.title}»:`, url }); return; } catch (e) { if (e?.name === 'AbortError') return; }
   }
   if (await copyText(url)) toast('Enlace copiado. Pégalo en el grupo.');
   else toast('No se ha podido copiar. Copia la dirección de la barra del navegador.');
@@ -1112,7 +1112,7 @@ function registerSW() {
   const hadController = !!navigator.serviceWorker.controller; // en la primera instalación no se recarga
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloading || !hadController) return; reloading = true; flushMe(); location.reload(); });
   navigator.serviceWorker.register('sw.js').then((reg) => {
-    const offer = (w) => toast("Hay una versión nueva de Let's Meet.", { label: 'Actualizar', fn: () => w.postMessage('SKIP_WAITING') }, 8000);
+    const offer = (w) => toast("Hay una versión nueva de Meet4you.", { label: 'Actualizar', fn: () => w.postMessage('SKIP_WAITING') }, 8000);
     if (reg.waiting && navigator.serviceWorker.controller) offer(reg.waiting);
     reg.addEventListener('updatefound', () => {
       const w = reg.installing;
@@ -1125,5 +1125,5 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ctx?.vie
 
 boot().catch((e) => {
   console.error(e);
-  root.replaceChildren(h('main', { class: 'screen' }, h('div', { class: 'group-body glass pad' }, h('h1', { text: "No se ha podido abrir Let's Meet" }), h('p', { class: 'muted', text: String(e?.message || e) }))));
+  root.replaceChildren(h('main', { class: 'screen' }, h('div', { class: 'group-body glass pad' }, h('h1', { text: "No se ha podido abrir Meet4you" }), h('p', { class: 'muted', text: String(e?.message || e) }))));
 });

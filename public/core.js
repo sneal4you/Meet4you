@@ -1,4 +1,4 @@
-// core.js - lógica pura de Quedamos (sin DOM, sin red). Se usa en el navegador y en los tests de Node.
+// core.js - lógica pura de Meet4you (sin DOM, sin red). Se usa en el navegador y en los tests de Node.
 
 export const FORMAT_VERSION = 1; // versión del enlace
 // Versión del horario enviado: 1 = una casilla por hora (antiguo), 2 = una por media hora.

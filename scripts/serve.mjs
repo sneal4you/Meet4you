@@ -30,5 +30,5 @@ export function createServer(root = ROOT) {
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const port = Number(process.argv[2] || 8080);
-  createServer().listen(port, '127.0.0.1', () => console.log(`Quedamos en http://localhost:${port}/  (Ctrl+C para parar)`));
+  createServer().listen(port, '127.0.0.1', () => console.log(`Meet4you en http://localhost:${port}/  (Ctrl+C para parar)`));
 }
